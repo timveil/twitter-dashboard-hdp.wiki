@@ -15,7 +15,7 @@ A couple key assumptions before getting started
   * 8983 (solr)
 1. Start the Sandbox from VirtualBox
 
-### Prepare Sandbox
+### Prepare the Hortonworks Sandbox
 
 1. Make sure to enable Ambari from here http://sandbox.hortonworks.com:8000/about/
 
@@ -124,7 +124,7 @@ A couple key assumptions before getting started
         cd /opt/solr/solr-4.7.2/hdp
         java -jar start.jar
     ```
-  1. Make sure you can hit both http://sandbox.hortonworks.com:8983/solr and http://sandbox.hortonworks.com:8983/banana
+  1. Make sure you can hit both [Solr](http://sandbox.hortonworks.com:8983/solr) and [Banana](http://sandbox.hortonworks.com:8983/banana).  Its ok for the Banana default dashboard to throw errors at this point.
 
 
 1. Make sure that the Storm services are started in Ambari.  They are not started by default.
