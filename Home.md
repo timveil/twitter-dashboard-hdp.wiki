@@ -34,6 +34,12 @@ A couple key assumptions before getting started
     ```
 
 1. Install the Apache Kafka Technical Preview for HDP 2.1.  Follow Steps 1 - 4 from the [Kafka Tutorial](http://hortonworks.com/hadoop-tutorial/simulating-transporting-realtime-events-stream-apache-kafka/)
+  1. Once Kafka has been started create the `tweets` topic
+
+  ```
+    bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic tweets
+  ```
+
 1. Install Apache Solr
   1. To simplify this process, I created a `install_solr.sh` file in root's home directory with the following content:
 
@@ -137,7 +143,7 @@ A couple key assumptions before getting started
     ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/tweets-core.png)
 
 
-1. Make sure that the Storm services are started in Ambari.  They are not started by default.
+1. Start all Storm services from Ambari.  They are not started by default.
 
 
 
