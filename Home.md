@@ -9,7 +9,7 @@ A couple key assumptions before getting started
 1. Download and install the [Hortonworks Sandbox] (http://hortonworks.com/products/hortonworks-sandbox/#install)
 2. Make sure to enable Ambari from here http://127.0.0.1:8000/about/
 
-![](images/enable-ambari.png)
+![](/images/enable-ambari.png)
 
 
 
