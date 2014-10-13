@@ -132,6 +132,9 @@ A couple key assumptions before getting started
     ```
 
   1. Make sure you can hit both [Solr](http://sandbox.hortonworks.com:8983/solr) and [Banana](http://sandbox.hortonworks.com:8983/banana).  Its ok for the Banana default dashboard to throw errors at this point.
+  1. Add the `tweets` core to Solr
+
+    ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/tweets-core.png)
 
 
 1. Make sure that the Storm services are started in Ambari.  They are not started by default.
