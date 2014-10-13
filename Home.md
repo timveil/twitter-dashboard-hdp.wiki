@@ -17,9 +17,15 @@ A couple key assumptions before getting started
 
 ### Prepare the Hortonworks Sandbox
 
-1. Make sure to enable Ambari from here http://sandbox.hortonworks.com:8000/about/
+1. Enable Ambari from here http://sandbox.hortonworks.com:8000/about/
 
     ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/enable-ambari.png)
+
+1. Connect via SSH to the Sandbox
+
+    ```
+        ssh root@sandbox.hortonworks.com -p 2222
+    ``
 
 1. Install Apache Ant
 
@@ -82,6 +88,7 @@ A couple key assumptions before getting started
         ENDCOMMANDS
 
     ```
+
     1.  make `install_solr.sh` executable
 
     ```
@@ -112,6 +119,7 @@ A couple key assumptions before getting started
             <int name="solr.hdfs.nrtcachingdirectory.maxcachedmb">192</int>
         </directoryFactory>
     ```
+
   1. update lockType
 
     ```
@@ -124,6 +132,7 @@ A couple key assumptions before getting started
         cd /opt/solr/solr-4.7.2/hdp
         java -jar start.jar
     ```
+    
   1. Make sure you can hit both [Solr](http://sandbox.hortonworks.com:8983/solr) and [Banana](http://sandbox.hortonworks.com:8983/banana).  Its ok for the Banana default dashboard to throw errors at this point.
 
 
