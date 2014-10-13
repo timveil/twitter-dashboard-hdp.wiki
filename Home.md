@@ -93,11 +93,17 @@ A couple key assumptions before getting started
         <lockType>hdfs</lockType>
     ```
 
+1. Start Apache Solr
+
+    ```
+        cd /opt/solr/solr-4.7.2/hdp
+        java -jar start.jar
+    ```
+  1. Make sure you can hit both http://127.0.0.1:8983/solr and http://127.0.0.1:8983/banana
+
 
 1. Make sure that the Storm services are started in Ambari.  They are not started by default.
 
-test http://127.0.0.1:8983/solr
-test http://127.0.0.1:8983/banana
 
 
 
