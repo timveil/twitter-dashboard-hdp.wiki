@@ -14,7 +14,7 @@ A couple key assumptions before getting started
   * 8983 (solr)
 1. Make sure to enable Ambari from here http://127.0.0.1:8000/about/
 
-![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/enable-ambari.png)
+    ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/enable-ambari.png)
 
 1. Install Apache Ant
 
@@ -72,6 +72,7 @@ A couple key assumptions before getting started
 1. Configure Apache Solr
   1. edit `solrconfig.xml`
   1. replace existing <directoryFactory> definition with the following:
+
     ```
         <directoryFactory name="DirectoryFactory" class="solr.HdfsDirectoryFactory">
             <str name="solr.hdfs.home">hdfs://127.0.0.1:8020/user/solr</str>
@@ -87,8 +88,9 @@ A couple key assumptions before getting started
         </directoryFactory>
     ```
   1. update lockType
+  
     ```
-      <lockType>hdfs</lockType>
+        <lockType>hdfs</lockType>
     ```
 
 
