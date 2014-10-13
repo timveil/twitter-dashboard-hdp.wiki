@@ -103,7 +103,7 @@ A couple key assumptions before getting started
   1. edit `/opt/solr/solr-4.10.1/hdp/solr/tweets/conf/solrconfig.xml`
   1. replace existing <directoryFactory> definition with the following:
 
-    ```
+    ```xml
         <directoryFactory name="DirectoryFactory" class="solr.HdfsDirectoryFactory">
             <str name="solr.hdfs.home">hdfs://sandbox.hortonworks.com:8020/user/solr</str>
             <bool name="solr.hdfs.blockcache.enabled">true</bool>
