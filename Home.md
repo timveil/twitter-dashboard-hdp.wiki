@@ -37,6 +37,7 @@ A couple key assumptions before getting started
   1. Once Kafka has been started create the `tweets` topic
 
   ```
+    cd /usr/lib/kafka
     bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic tweets
   ```
 
