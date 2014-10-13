@@ -23,7 +23,8 @@ A couple key assumptions before getting started
     ```
 
 1. Install the Apache Kafka Technical Preview for HDP 2.1.  Follow Steps 1 - 4 from the [Kafka Tutorial](http://hortonworks.com/hadoop-tutorial/simulating-transporting-realtime-events-stream-apache-kafka/)
-1. Install Apache Solr.  To simplify this process, I created a `install_solr.sh` file in root's home directory with the following content.  Make sure to run `chmod a+x install_solr.sh` before executing.
+1. Install Apache Solr
+  1. To simplify this process, I created a `install_solr.sh` file in root's home directory with the following content:
 
     ```
         #!/bin/bash
@@ -35,6 +36,12 @@ A couple key assumptions before getting started
         # create solr home directory
         mkdir /opt/solr
         chown solr:solr /opt/solr
+
+        # create necessary hdfs directory
+        su hdfs <<ENDCOMMANDS
+        hadoop fs -mkdir -p /user/solr
+        hadoop fs -chown solr /user/solr
+        ENDCOMMANDS
 
         su solr <<ENDCOMMANDS
         cd /opt/solr
@@ -57,6 +64,8 @@ A couple key assumptions before getting started
 
         # build banana
         cd /opt/solr/banana-banana-1.4
+        sed -i 's/localhost/127.0.0.1/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
+        sed -i 's/collection1/tweets/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
         mkdir build
         ant
 
@@ -67,6 +76,17 @@ A couple key assumptions before getting started
 
         ENDCOMMANDS
 
+    ```
+    1.  make `install_solr.sh` executable
+
+    ```
+        chmod a+x install_solr.sh
+    ```
+
+    1. run `install_solr.sh`
+
+    ```
+        chmod a+x install_solr.sh
     ```
 
 1. Configure Apache Solr
