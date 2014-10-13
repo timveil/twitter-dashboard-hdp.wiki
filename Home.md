@@ -8,22 +8,22 @@ A couple key assumptions before getting started
 ### Prepare Sandbox
 
 1. Download and install the [Hortonworks Sandbox] (http://hortonworks.com/products/hortonworks-sandbox/#install)
-2. Update Port Forwarding on your Sandbox Network Adapter.  This is done via Virtual Box > Settings.  Add the following ports:
+1. Update Port Forwarding on your Sandbox Network Adapter.  This is done via Virtual Box > Settings.  Add the following ports:
   * 9092 (storm)
   * 8005 (storm)
   * 8983 (solr)
-3. Make sure to enable Ambari from here http://127.0.0.1:8000/about/
+1. Make sure to enable Ambari from here http://127.0.0.1:8000/about/
 
 ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/enable-ambari.png)
 
-4. Install Apache Ant
+1. Install Apache Ant
 
     ```
         yum install ant
     ```
 
-4. Install the Apache Kafka Technical Preview for HDP 2.1.  Follow Steps 1 - 4 from the [Kafka Tutorial](http://hortonworks.com/hadoop-tutorial/simulating-transporting-realtime-events-stream-apache-kafka/)
-5. Install Apache Solr.  To simplify this process, I created a `install_solr.sh` file in root's home directory with the following content.  Make sure to run `chmod a+x install_solr.sh` before executing.
+1. Install the Apache Kafka Technical Preview for HDP 2.1.  Follow Steps 1 - 4 from the [Kafka Tutorial](http://hortonworks.com/hadoop-tutorial/simulating-transporting-realtime-events-stream-apache-kafka/)
+1. Install Apache Solr.  To simplify this process, I created a `install_solr.sh` file in root's home directory with the following content.  Make sure to run `chmod a+x install_solr.sh` before executing.
 
     ```
         #!/bin/bash
@@ -55,11 +55,12 @@ A couple key assumptions before getting started
         mv /opt/solr/solr-4.7.2/hdp/solr/collection1 /opt/solr/solr-4.7.2/hdp/solr/tweets
         rm -rf /opt/solr/solr-4.7.2/hdp/solr/tweets/core.properties
 
-        # build banana and copy war
+        # build banana
         cd /opt/solr/banana-banana-1.4
         mkdir build
         ant
 
+        # copy banana war to solr
         cp /opt/solr/banana-banana-1.4/build/banana-0.war /opt/solr/solr-4.7.2/hdp/webapps/banana.war
         cp /opt/solr/banana-banana-1.4/jetty-contexts/banana-context.xml /opt/solr/solr-4.7.2/hdp/contexts/
 
@@ -68,8 +69,30 @@ A couple key assumptions before getting started
 
     ```
 
+1. Configure Apache Solr
+  1. edit `solrconfig.xml`
+  1. replace existing <directoryFactory> definition with the following:
+    ```
+        <directoryFactory name="DirectoryFactory" class="solr.HdfsDirectoryFactory">
+            <str name="solr.hdfs.home">hdfs://127.0.0.1:8020/user/solr</str>
+            <bool name="solr.hdfs.blockcache.enabled">true</bool>
+            <int name="solr.hdfs.blockcache.slab.count">1</int>
+            <bool name="solr.hdfs.blockcache.direct.memory.allocation">true</bool>
+            <int name="solr.hdfs.blockcache.blocksperbank">16384</int>
+            <bool name="solr.hdfs.blockcache.read.enabled">true</bool>
+            <bool name="solr.hdfs.blockcache.write.enabled">true</bool>
+            <bool name="solr.hdfs.nrtcachingdirectory.enable">true</bool>
+            <int name="solr.hdfs.nrtcachingdirectory.maxmergesizemb">16</int>
+            <int name="solr.hdfs.nrtcachingdirectory.maxcachedmb">192</int>
+        </directoryFactory>
+    ```
+  1. update lockType
+    ```
+      <lockType>hdfs</lockType>
+    ```
 
-6. Make sure that the Storm services are started in Ambari.  They are not started by default.
+
+1. Make sure that the Storm services are started in Ambari.  They are not started by default.
 
 test http://127.0.0.1:8983/solr
 test http://127.0.0.1:8983/banana
