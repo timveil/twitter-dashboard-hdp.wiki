@@ -145,8 +145,3 @@ A couple key assumptions before getting started
 
 
 1. Start all Storm services from Ambari.  They are not started by default.
-
-
-
-/opt/solr/solr-4.10.1/hdp/solr/tweets/
-
