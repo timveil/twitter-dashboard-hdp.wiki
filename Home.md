@@ -37,7 +37,7 @@ A couple key assumptions before getting started
 1. Install Apache Solr
   1. To simplify this process, I created a `install_solr.sh` file in root's home directory with the following content:
 
-    ```
+    ```Shell
         #!/bin/bash
 
         # create solr user
@@ -58,8 +58,8 @@ A couple key assumptions before getting started
         cd /opt/solr
 
         # download and install solr
-        wget http://archive.apache.org/dist/lucene/solr/4.7.2/solr-4.7.2.zip
-        unzip -q solr-4.7.2.zip
+        wget http://apache.mirrors.hoobly.com/lucene/solr/4.10.1/solr-4.10.1.zip
+        unzip -q solr-4.10.1.zip
         rm -rf solr-*.zip
 
         # download and install banana
@@ -68,10 +68,10 @@ A couple key assumptions before getting started
         rm -rf banana-*.gz
 
         # prepare solr
-        cp -r /opt/solr/solr-4.7.2/example /opt/solr/solr-4.7.2/hdp
-        rm -rf /opt/solr/solr-4.7.2/hdp/example* /opt/solr/solr-4.7.2/hdp/multicore
-        mv /opt/solr/solr-4.7.2/hdp/solr/collection1 /opt/solr/solr-4.7.2/hdp/solr/tweets
-        rm -rf /opt/solr/solr-4.7.2/hdp/solr/tweets/core.properties
+        cp -r /opt/solr/solr-4.10.1/example /opt/solr/solr-4.10.1/hdp
+        rm -rf /opt/solr/solr-4.10.1/hdp/example* /opt/solr/solr-4.10.1/hdp/multicore
+        mv /opt/solr/solr-4.10.1/hdp/solr/collection1 /opt/solr/solr-4.10.1/hdp/solr/tweets
+        rm -rf /opt/solr/solr-4.10.1/hdp/solr/tweets/core.properties
 
         # build banana
         cd /opt/solr/banana-banana-1.4
@@ -81,10 +81,8 @@ A couple key assumptions before getting started
         ant
 
         # copy banana war to solr
-        cp /opt/solr/banana-banana-1.4/build/banana-0.war /opt/solr/solr-4.7.2/hdp/webapps/banana.war
-        cp /opt/solr/banana-banana-1.4/jetty-contexts/banana-context.xml /opt/solr/solr-4.7.2/hdp/contexts/
-
-
+        cp /opt/solr/banana-banana-1.4/build/banana-0.war /opt/solr/solr-4.10.1/hdp/webapps/banana.war
+        cp /opt/solr/banana-banana-1.4/jetty-contexts/banana-context.xml /opt/solr/solr-4.10.1/hdp/contexts/
         ENDCOMMANDS
 
     ```
@@ -102,7 +100,7 @@ A couple key assumptions before getting started
     ```
 
 1. Configure Apache Solr
-  1. edit `/opt/solr/solr-4.7.2/hdp/solr/tweets/conf/solrconfig.xml`
+  1. edit `/opt/solr/solr-4.10.1/hdp/solr/tweets/conf/solrconfig.xml`
   1. replace existing <directoryFactory> definition with the following:
 
     ```
@@ -129,7 +127,7 @@ A couple key assumptions before getting started
 1. Start Apache Solr
 
     ```
-        cd /opt/solr/solr-4.7.2/hdp
+        cd /opt/solr/solr-4.10.1/hdp
         java -jar start.jar
     ```
 
@@ -140,5 +138,5 @@ A couple key assumptions before getting started
 
 
 
-/opt/solr/solr-4.7.2/hdp/solr/tweets/
+/opt/solr/solr-4.10.1/hdp/solr/tweets/
 
