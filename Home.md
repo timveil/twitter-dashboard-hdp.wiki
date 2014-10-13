@@ -17,7 +17,7 @@ A couple key assumptions before getting started
 
 ### Prepare the Hortonworks Sandbox
 
-1. Enable Ambari from here http://sandbox.hortonworks.com:8000/about/
+1. Open [Hue](http://sandbox.hortonworks.com:8000/about/) and enable Ambari
 
     ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/enable-ambari.png)
 
