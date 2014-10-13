@@ -7,15 +7,16 @@ A couple key assumptions before getting started
 
 ### Prepare Your Mac
 
-Update your `/etc/hosts` file to point `127.0.0.1` to `sandbox.hortonworks.com`
-
-### Prepare Sandbox
-
 1. Download and install the [Hortonworks Sandbox] (http://hortonworks.com/products/hortonworks-sandbox/#install)
+1. Update your `/etc/hosts` file to point `127.0.0.1` to `sandbox.hortonworks.com`
 1. Update Port Forwarding on your Sandbox Network Adapter.  This is done via Virtual Box > Settings.  Add the following ports:
   * 9092 (storm)
   * 8005 (storm)
   * 8983 (solr)
+1. Start the Sandbox from VirtualBox
+
+### Prepare Sandbox
+
 1. Make sure to enable Ambari from here http://sandbox.hortonworks.com:8000/about/
 
     ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/enable-ambari.png)
