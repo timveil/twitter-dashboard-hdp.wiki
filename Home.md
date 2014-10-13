@@ -5,6 +5,10 @@ A couple key assumptions before getting started
 1. I'm using a Macbook Pro and VirtualBox
 2. These instructions are based on HDP 2.1
 
+### Prepare Your Mac
+
+Update your `/etc/hosts` file to point `127.0.0.1` to `sandbox.hortonworks.com`
+
 ### Prepare Sandbox
 
 1. Download and install the [Hortonworks Sandbox] (http://hortonworks.com/products/hortonworks-sandbox/#install)
@@ -12,7 +16,7 @@ A couple key assumptions before getting started
   * 9092 (storm)
   * 8005 (storm)
   * 8983 (solr)
-1. Make sure to enable Ambari from here http://127.0.0.1:8000/about/
+1. Make sure to enable Ambari from here http://sandbox.hortonworks.com:8000/about/
 
     ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/enable-ambari.png)
 
@@ -64,7 +68,7 @@ A couple key assumptions before getting started
 
         # build banana
         cd /opt/solr/banana-banana-1.4
-        sed -i 's/localhost/127.0.0.1/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
+        sed -i 's/localhost/sandbox.hortonworks.com/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
         sed -i 's/collection1/tweets/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
         mkdir build
         ant
@@ -86,7 +90,7 @@ A couple key assumptions before getting started
     1. run `install_solr.sh`
 
     ```
-        chmod a+x install_solr.sh
+        ./install_solr.sh
     ```
 
 1. Configure Apache Solr
@@ -95,7 +99,7 @@ A couple key assumptions before getting started
 
     ```
         <directoryFactory name="DirectoryFactory" class="solr.HdfsDirectoryFactory">
-            <str name="solr.hdfs.home">hdfs://127.0.0.1:8020/user/solr</str>
+            <str name="solr.hdfs.home">hdfs://sandbox.hortonworks.com:8020/user/solr</str>
             <bool name="solr.hdfs.blockcache.enabled">true</bool>
             <int name="solr.hdfs.blockcache.slab.count">1</int>
             <bool name="solr.hdfs.blockcache.direct.memory.allocation">true</bool>
@@ -119,12 +123,12 @@ A couple key assumptions before getting started
         cd /opt/solr/solr-4.7.2/hdp
         java -jar start.jar
     ```
-  1. Make sure you can hit both http://127.0.0.1:8983/solr and http://127.0.0.1:8983/banana
+  1. Make sure you can hit both http://sandbox.hortonworks.com:8983/solr and http://sandbox.hortonworks.com:8983/banana
 
 
 1. Make sure that the Storm services are started in Ambari.  They are not started by default.
 
 
 
-
+/opt/solr/solr-4.7.2/hdp/solr/tweets/
 
