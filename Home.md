@@ -3,6 +3,7 @@
 A couple key assumptions before getting started
 
 1. I'm using a Macbook Pro and VirtualBox
+2. These instructions are based on HDP 2.1
 
 ### Prepare Sandbox
 
@@ -15,6 +16,7 @@ A couple key assumptions before getting started
 
 ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/enable-ambari.png)
 
+4. Install the Apache Kafka Technical Preview for HDP 2.1.  Follow Steps 1 - 4 from the [Kafka Tutorial](http://hortonworks.com/hadoop-tutorial/simulating-transporting-realtime-events-stream-apache-kafka/)
 
 
 
