@@ -27,12 +27,6 @@ A couple key assumptions before getting started
         ssh root@sandbox.hortonworks.com -p 2222
     ```
 
-1. Install Apache Ant
-
-    ```
-        yum install ant
-    ```
-
 1. Install the Apache Kafka Technical Preview for HDP 2.1.  Follow Steps 1 - 4 from the [Kafka Tutorial](http://hortonworks.com/hadoop-tutorial/simulating-transporting-realtime-events-stream-apache-kafka/)
   1. Once Kafka has been started create the `tweets` topic
 
@@ -85,6 +79,7 @@ A couple key assumptions before getting started
         sed -i 's/localhost/sandbox.hortonworks.com/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
         sed -i 's/collection1/tweets/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
         mkdir build
+        yum -y install ant
         ant
 
         # copy banana war to solr
