@@ -37,7 +37,7 @@ A couple key assumptions before getting started
 1. Install Apache Solr
   1. To simplify this process, I created a `install_solr.sh` file in root's home directory with the following content:
 
-    ```Shell
+    ```bash
         #!/bin/bash
 
         # create solr user
