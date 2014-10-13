@@ -70,7 +70,7 @@ A couple key assumptions before getting started
     ```
 
 1. Configure Apache Solr
-  1. edit `solrconfig.xml`
+  1. edit `/opt/solr/solr-4.7.2/hdp/solr/tweets/conf/solrconfig.xml`
   1. replace existing <directoryFactory> definition with the following:
 
     ```
@@ -88,7 +88,7 @@ A couple key assumptions before getting started
         </directoryFactory>
     ```
   1. update lockType
-  
+
     ```
         <lockType>hdfs</lockType>
     ```
