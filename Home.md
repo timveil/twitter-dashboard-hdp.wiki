@@ -27,14 +27,14 @@ A couple things to consider before getting started
 
 1. Connect via SSH to the Sandbox
 
-    ```
+    ```bash
         ssh root@sandbox.hortonworks.com -p 2222
     ```
 
 1. Install the Apache Kafka Technical Preview for HDP 2.1.  Follow Steps 1 - 4 from the [Kafka Tutorial](http://hortonworks.com/hadoop-tutorial/simulating-transporting-realtime-events-stream-apache-kafka/)
   1. Once Kafka has been started create the `tweets` topic
 
-  ```
+  ```bash
     cd /usr/lib/kafka
     bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic tweets
   ```
@@ -95,13 +95,13 @@ A couple things to consider before getting started
 
     1.  make `install_solr.sh` executable
 
-    ```
+    ```bash
         chmod a+x install_solr.sh
     ```
 
     1. run `install_solr.sh`
 
-    ```
+    ```bash
         ./install_solr.sh
     ```
 
@@ -126,14 +126,14 @@ A couple things to consider before getting started
 
   1. update lockType
 
-    ```
+    ```xml
         <lockType>hdfs</lockType>
     ```
 
   1. update openSearcher
 
-    ```
-    <openSearcher>true</openSearcher>
+    ```xml
+        <openSearcher>true</openSearcher>
     ```
 
   1. for "schema-less" indexing add the following in the `Update Processors` section
@@ -205,7 +205,7 @@ A couple things to consider before getting started
 
 1. Start Apache Solr
 
-    ```
+    ```bash
         cd /opt/solr/solr-4.10.1/hdp
         java -jar start.jar
     ```
@@ -217,7 +217,7 @@ A couple things to consider before getting started
 
 1. Delete jars from Storm lib folder that will cause conflicts during our topology deployment
 
-    ```
+    ```bash
         rm -rf /usr/lib/storm/lib/httpclient-4.1.1.jar
         rm -rf /usr/lib/storm/lib/httpcore-4.1.jar
     ```
@@ -248,19 +248,19 @@ A couple things to consider before getting started
 
 1. Upload the topology to the Sandbox
 
-    ```
+    ```bash
         scp -P 2222 storm-1.0-SNAPSHOT.jar root@sandbox.hortonworks.com:
 
     ```
 
 1. SSH into the Sandbox
 
-    ```
+    ```bash
         ssh root@sandbox.hortonworks.com -p 2222
     ```
 
 1. Deploy the freshly uploaded topology
 
-    ```
+    ```bash
         storm jar storm-1.0-SNAPSHOT.jar dashboard.storm.Harness
     ```
