@@ -136,7 +136,7 @@ A couple things to consider before getting started
     <openSearcher>true</openSearcher>
     ```
 
-  1. in the `Update Processors` section, add the following:
+  1. for "schema-less" indexing add the following in the `Update Processors` section
 
     ```xml
         <updateRequestProcessorChain name="add-unknown-fields-to-the-schema">
@@ -191,6 +191,16 @@ A couple things to consider before getting started
             <processor class="solr.RunUpdateProcessorFactory"/>
         </updateRequestProcessorChain>
 
+    ```
+
+  1.  update the `/update` request handler to match below
+
+    ```xml
+        <requestHandler name="/update" class="solr.UpdateRequestHandler">
+            <lst name="defaults">
+                <str name="update.chain">add-unknown-fields-to-the-schema</str>
+            </lst>
+        </requestHandler>
     ```
 
 1. Start Apache Solr
