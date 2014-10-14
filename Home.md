@@ -1,10 +1,11 @@
 ## Getting Started
 
-A couple key assumptions before getting started
+A couple things to consider before getting started
 
 1. I'm using a Mac
-1. I have Java, Maven, Git, VirtualBox and IntelliJ installed on my Mac
+1. Among other wonderful tools, I have Java, Maven, Git, VirtualBox and IntelliJ installed on my Mac
 1. These instructions are based on HDP 2.1
+1. This looks long and complicated but it's really pretty simple
 
 ### Prepare Your Mac
 
@@ -146,7 +147,7 @@ A couple key assumptions before getting started
 
     ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/tweets-core.png)
 
-1. Delete conflicting jars from Storm lib folder
+1. Delete jars from Storm lib folder that will cause conflicts during our topology deployment
 
     ```
         rm -rf /usr/lib/storm/lib/httpclient-4.1.1.jar
