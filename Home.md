@@ -85,9 +85,16 @@ A couple things to consider before getting started
 
 
         # build banana
-        cd /opt/solr/banana-banana-1.4
+        cdp /opt/solr/banana-banana-1.4
         sed -i 's/localhost/sandbox.hortonworks.com/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
         sed -i 's/collection1/tweets/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
+        sed -i 's/localhost/sandbox.hortonworks.com/g' /opt/solr/banana-banana-1.4/src/config.js
+
+        cd /opt/solr/banana-banana-1.4/src/app/dashboards
+        ls | grep -v 'blank.json' | xargs rm
+        mv blank.json default.json
+
+        cdp /opt/solr/banana-banana-1.4
         mkdir build
         yum -y install ant
         ant
@@ -113,7 +120,7 @@ A couple things to consider before getting started
 
 1. Configure Apache Solr
   1. edit `/opt/solr/solr-4.10.1/hdp/solr/tweets/conf/solrconfig.xml`
-  1. replace existing <directoryFactory> definition with the following:
+  1. replace existing <directoryFactory> definition with the following (see [reference](https://cwiki.apache.org/confluence/display/solr/Running+Solr+on+HDFS)):
 
     ```xml
         <directoryFactory name="DirectoryFactory" class="solr.HdfsDirectoryFactory">
