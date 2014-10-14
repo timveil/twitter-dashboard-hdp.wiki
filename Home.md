@@ -229,7 +229,7 @@ A couple things to consider before getting started
 
 1. Clone the GitHub project to your local machine
 
-    ```
+    ```bash
         git clone https://github.com/timveil/twitter-dashboard-hdp.git
     ```
 
