@@ -72,11 +72,17 @@ A couple things to consider before getting started
         tar -zxf banana-1.4.tar.gz
         rm -rf banana-*.gz
 
-        # prepare solr
+        # copy example directory to new directory called hdp
         cp -r /opt/solr/solr-4.10.1/example /opt/solr/solr-4.10.1/hdp
-        rm -rf /opt/solr/solr-4.10.1/hdp/example* /opt/solr/solr-4.10.1/hdp/multicore
+
+        # cleanup hdp directory
+        rm -rf /opt/solr/solr-4.10.1/hdp/example* /opt/solr/solr-4.10.1/hdp/multicore /opt/solr/solr-4.10.1/hdp/solr
+
+        # copy schemaless example
+        cp -r /opt/solr/solr-4.10.1/example/example-schemaless/solr /opt/solr/solr-4.10.1/hdp/solr
         mv /opt/solr/solr-4.10.1/hdp/solr/collection1 /opt/solr/solr-4.10.1/hdp/solr/tweets
         rm -rf /opt/solr/solr-4.10.1/hdp/solr/tweets/core.properties
+
 
         # build banana
         cd /opt/solr/banana-banana-1.4
@@ -134,73 +140,6 @@ A couple things to consider before getting started
 
     ```xml
         <openSearcher>true</openSearcher>
-    ```
-
-  1. for "schema-less" indexing add the following in the `Update Processors` section
-
-    ```xml
-        <updateRequestProcessorChain name="add-unknown-fields-to-the-schema">
-            <processor class="solr.UUIDUpdateProcessorFactory" />
-            <processor class="solr.LogUpdateProcessorFactory"/>
-            <processor class="solr.DistributedUpdateProcessorFactory"/>
-            <processor class="solr.RemoveBlankFieldUpdateProcessorFactory"/>
-            <processor class="solr.ParseBooleanFieldUpdateProcessorFactory"/>
-            <processor class="solr.ParseLongFieldUpdateProcessorFactory"/>
-            <processor class="solr.ParseDoubleFieldUpdateProcessorFactory"/>
-            <processor class="solr.ParseDateFieldUpdateProcessorFactory">
-                <arr name="format">
-                    <str>yyyy-MM-dd'T'HH:mm:ss.SSSZ</str>
-                    <str>yyyy-MM-dd'T'HH:mm:ss,SSSZ</str>
-                    <str>yyyy-MM-dd'T'HH:mm:ss.SSS</str>
-                    <str>yyyy-MM-dd'T'HH:mm:ss,SSS</str>
-                    <str>yyyy-MM-dd'T'HH:mm:ssZ</str>
-                    <str>yyyy-MM-dd'T'HH:mm:ss</str>
-                    <str>yyyy-MM-dd'T'HH:mmZ</str>
-                    <str>yyyy-MM-dd'T'HH:mm</str>
-                    <str>yyyy-MM-dd HH:mm:ss.SSSZ</str>
-                    <str>yyyy-MM-dd HH:mm:ss,SSSZ</str>
-                    <str>yyyy-MM-dd HH:mm:ss.SSS</str>
-                    <str>yyyy-MM-dd HH:mm:ss,SSS</str>
-                    <str>yyyy-MM-dd HH:mm:ssZ</str>
-                    <str>yyyy-MM-dd HH:mm:ss</str>
-                    <str>yyyy-MM-dd HH:mmZ</str>
-                    <str>yyyy-MM-dd HH:mm</str>
-                    <str>yyyy-MM-dd</str>
-                </arr>
-            </processor>
-            <processor class="solr.AddSchemaFieldsUpdateProcessorFactory">
-                <str name="defaultFieldType">text_general</str>
-                    <lst name="typeMapping">
-                        <str name="valueClass">java.lang.Boolean</str>
-                        <str name="fieldType">booleans</str>
-                    </lst>
-                    <lst name="typeMapping">
-                        <str name="valueClass">java.util.Date</str>
-                        <str name="fieldType">tdates</str>
-                    </lst>
-                    <lst name="typeMapping">
-                        <str name="valueClass">java.lang.Long</str>
-                        <str name="valueClass">java.lang.Integer</str>
-                        <str name="fieldType">tlongs</str>
-                    </lst>
-                    <lst name="typeMapping">
-                        <str name="valueClass">java.lang.Number</str>
-                        <str name="fieldType">tdoubles</str>
-                    </lst>
-            </processor>
-            <processor class="solr.RunUpdateProcessorFactory"/>
-        </updateRequestProcessorChain>
-
-    ```
-
-  1.  update the `/update` request handler to match below
-
-    ```xml
-        <requestHandler name="/update" class="solr.UpdateRequestHandler">
-            <lst name="defaults">
-                <str name="update.chain">add-unknown-fields-to-the-schema</str>
-            </lst>
-        </requestHandler>
     ```
 
 1. Start Apache Solr
