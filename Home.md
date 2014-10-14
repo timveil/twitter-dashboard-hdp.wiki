@@ -2,18 +2,20 @@
 
 A couple key assumptions before getting started
 
-1. I'm using a Macbook Pro and VirtualBox
-2. These instructions are based on HDP 2.1
+1. I'm using a Mac
+1. I have Java, Maven, Git, VirtualBox and IntelliJ installed on my Mac
+1. These instructions are based on HDP 2.1
 
 ### Prepare Your Mac
 
 1. Download and install the [Hortonworks Sandbox] (http://hortonworks.com/products/hortonworks-sandbox/#install)
+1. Give your Sandbox instance 8192 MB of RAM and 4 CPUs
 1. Update your `/etc/hosts` file to point `127.0.0.1` to `sandbox.hortonworks.com`
 1. Update Port Forwarding on your Sandbox Network Adapter.  This is done via Virtual Box > Settings.  Add the following ports:
   * 9092 (storm)
   * 8005 (storm)
   * 8983 (solr)
-1. Start the Sandbox from VirtualBox
+1. Start the Sandbox from VirtualBox instance
 
 ### Prepare the Hortonworks Sandbox
 
@@ -126,6 +128,12 @@ A couple key assumptions before getting started
         <lockType>hdfs</lockType>
     ```
 
+  1. update openSearcher
+
+    ```
+    <openSearcher>true</openSearcher>
+    ```
+
 1. Start Apache Solr
 
     ```
@@ -140,3 +148,32 @@ A couple key assumptions before getting started
 
 
 1. Start all Storm services from Ambari.  They are not started by default.
+
+
+### Get the Code
+
+1. Clone the GitHub project to your local machine
+
+    ```
+        git clone https://github.com/timveil/twitter-dashboard-hdp.git
+    ```
+
+1. Package the Storm topology
+
+    ```bash
+        # cd into the root of the newly cloned project
+        cd twitter-dashboard-hdp
+
+        # execute maven package command
+        mvn package
+
+        # cd into the storm/target directory
+        cd storm/target
+    ```
+
+1. Upload the topology to the Sandbox
+
+    ```
+        scp -P 2222 storm-1.0-SNAPSHOT.jar root@sandbox.hortonworks.com:
+
+    ```
