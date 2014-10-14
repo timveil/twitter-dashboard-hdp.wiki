@@ -146,11 +146,17 @@ A couple key assumptions before getting started
 
     ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/tweets-core.png)
 
+1. Delete conflicting jars from Storm lib folder
+
+    ```
+        rm -rf /usr/lib/storm/lib/httpclient-4.1.1.jar
+        rm -rf /usr/lib/storm/lib/httpcore-4.1.jar
+    ```
 
 1. Start all Storm services from Ambari.  They are not started by default.
 
 
-### Get the Code
+### Build and Deploy the Storm Topology
 
 1. Clone the GitHub project to your local machine
 
@@ -176,4 +182,16 @@ A couple key assumptions before getting started
     ```
         scp -P 2222 storm-1.0-SNAPSHOT.jar root@sandbox.hortonworks.com:
 
+    ```
+
+1. SSH into the Sandbox
+
+    ```
+        ssh root@sandbox.hortonworks.com -p 2222
+    ```
+
+1. Deploy the freshly uploaded topology
+
+    ```
+        storm jar storm-1.0-SNAPSHOT.jar dashboard.storm.Harness
     ```
