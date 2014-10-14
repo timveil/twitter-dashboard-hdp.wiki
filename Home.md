@@ -4,6 +4,7 @@ A couple things to consider before getting started
 
 1. I'm using a Mac
 1. Among other wonderful tools, I have Java, Maven, Git, VirtualBox and IntelliJ installed on my Mac
+1. You'll need a [Twitter Developer Account](https://dev.twitter.com/)
 1. These instructions are based on HDP 2.1
 1. This looks long and complicated but it's really pretty simple
 
@@ -133,6 +134,63 @@ A couple things to consider before getting started
 
     ```
     <openSearcher>true</openSearcher>
+    ```
+
+  1. in the `Update Processors` section, add the following:
+
+    ```xml
+        <updateRequestProcessorChain name="add-unknown-fields-to-the-schema">
+            <processor class="solr.UUIDUpdateProcessorFactory" />
+            <processor class="solr.LogUpdateProcessorFactory"/>
+            <processor class="solr.DistributedUpdateProcessorFactory"/>
+            <processor class="solr.RemoveBlankFieldUpdateProcessorFactory"/>
+            <processor class="solr.ParseBooleanFieldUpdateProcessorFactory"/>
+            <processor class="solr.ParseLongFieldUpdateProcessorFactory"/>
+            <processor class="solr.ParseDoubleFieldUpdateProcessorFactory"/>
+            <processor class="solr.ParseDateFieldUpdateProcessorFactory">
+                <arr name="format">
+                    <str>yyyy-MM-dd'T'HH:mm:ss.SSSZ</str>
+                    <str>yyyy-MM-dd'T'HH:mm:ss,SSSZ</str>
+                    <str>yyyy-MM-dd'T'HH:mm:ss.SSS</str>
+                    <str>yyyy-MM-dd'T'HH:mm:ss,SSS</str>
+                    <str>yyyy-MM-dd'T'HH:mm:ssZ</str>
+                    <str>yyyy-MM-dd'T'HH:mm:ss</str>
+                    <str>yyyy-MM-dd'T'HH:mmZ</str>
+                    <str>yyyy-MM-dd'T'HH:mm</str>
+                    <str>yyyy-MM-dd HH:mm:ss.SSSZ</str>
+                    <str>yyyy-MM-dd HH:mm:ss,SSSZ</str>
+                    <str>yyyy-MM-dd HH:mm:ss.SSS</str>
+                    <str>yyyy-MM-dd HH:mm:ss,SSS</str>
+                    <str>yyyy-MM-dd HH:mm:ssZ</str>
+                    <str>yyyy-MM-dd HH:mm:ss</str>
+                    <str>yyyy-MM-dd HH:mmZ</str>
+                    <str>yyyy-MM-dd HH:mm</str>
+                    <str>yyyy-MM-dd</str>
+                </arr>
+            </processor>
+            <processor class="solr.AddSchemaFieldsUpdateProcessorFactory">
+                <str name="defaultFieldType">text_general</str>
+                    <lst name="typeMapping">
+                        <str name="valueClass">java.lang.Boolean</str>
+                        <str name="fieldType">booleans</str>
+                    </lst>
+                    <lst name="typeMapping">
+                        <str name="valueClass">java.util.Date</str>
+                        <str name="fieldType">tdates</str>
+                    </lst>
+                    <lst name="typeMapping">
+                        <str name="valueClass">java.lang.Long</str>
+                        <str name="valueClass">java.lang.Integer</str>
+                        <str name="fieldType">tlongs</str>
+                    </lst>
+                    <lst name="typeMapping">
+                        <str name="valueClass">java.lang.Number</str>
+                        <str name="fieldType">tdoubles</str>
+                    </lst>
+            </processor>
+            <processor class="solr.RunUpdateProcessorFactory"/>
+        </updateRequestProcessorChain>
+
     ```
 
 1. Start Apache Solr
