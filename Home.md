@@ -34,133 +34,133 @@ A couple things to consider before getting started
 1. Install the Apache Kafka Technical Preview for HDP 2.1.  Follow Steps 1 - 4 from the [Kafka Tutorial](http://hortonworks.com/hadoop-tutorial/simulating-transporting-realtime-events-stream-apache-kafka/)
   1. Once Kafka has been started create the `tweets` topic
 
-  ```bash
-  cd /usr/lib/kafka
-  bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic tweets
-  ```
+    ```bash
+    cd /usr/lib/kafka
+    bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic tweets
+    ```
 
 1. Install Apache Solr
   1. To simplify this process, I created a `install_solr.sh` file in root's home directory with the following content:
 
-  ```bash
-  #!/bin/bash
+    ```bash
+    #!/bin/bash
 
-  # create solr user
-  adduser solr
-  echo solr | passwd solr --stdin
+    # create solr user
+    adduser solr
+    echo solr | passwd solr --stdin
 
-  # create solr home directory
-  mkdir /opt/solr
-  chown solr:solr /opt/solr
+    # create solr home directory
+    mkdir /opt/solr
+    chown solr:solr /opt/solr
 
-  # create necessary hdfs directory
-  su hdfs <<ENDCOMMANDS
-  hadoop fs -mkdir -p /user/solr
-  hadoop fs -chown solr /user/solr
-  ENDCOMMANDS
+    # create necessary hdfs directory
+    su hdfs <<ENDCOMMANDS
+    hadoop fs -mkdir -p /user/solr
+    hadoop fs -chown solr /user/solr
+    ENDCOMMANDS
 
-  su solr <<ENDCOMMANDS
-  cd /opt/solr
+    su solr <<ENDCOMMANDS
+    cd /opt/solr
 
-  # download and install solr
-  wget http://apache.mirrors.hoobly.com/lucene/solr/4.10.1/solr-4.10.1.zip
-  unzip -q solr-4.10.1.zip
-  rm -rf solr-*.zip
+    # download and install solr
+    wget http://apache.mirrors.hoobly.com/lucene/solr/4.10.1/solr-4.10.1.zip
+    unzip -q solr-4.10.1.zip
+    rm -rf solr-*.zip
 
-  # download and install banana
-  wget https://github.com/LucidWorks/banana/archive/banana-1.4.tar.gz
-  tar -zxf banana-1.4.tar.gz
-  rm -rf banana-*.gz
+    # download and install banana
+    wget https://github.com/LucidWorks/banana/archive/banana-1.4.tar.gz
+    tar -zxf banana-1.4.tar.gz
+    rm -rf banana-*.gz
 
-  # copy example directory to new directory called hdp
-  cp -r /opt/solr/solr-4.10.1/example /opt/solr/solr-4.10.1/hdp
+    # copy example directory to new directory called hdp
+    cp -r /opt/solr/solr-4.10.1/example /opt/solr/solr-4.10.1/hdp
 
-  # cleanup hdp directory
-  rm -rf /opt/solr/solr-4.10.1/hdp/example* /opt/solr/solr-4.10.1/hdp/multicore /opt/solr/solr-4.10.1/hdp/solr
+    # cleanup hdp directory
+    rm -rf /opt/solr/solr-4.10.1/hdp/example* /opt/solr/solr-4.10.1/hdp/multicore /opt/solr/solr-4.10.1/hdp/solr
 
-  # copy schemaless example
-  cp -r /opt/solr/solr-4.10.1/example/example-schemaless/solr /opt/solr/solr-4.10.1/hdp/solr
-  mv /opt/solr/solr-4.10.1/hdp/solr/collection1 /opt/solr/solr-4.10.1/hdp/solr/tweets
-  rm -rf /opt/solr/solr-4.10.1/hdp/solr/tweets/core.properties
+    # copy schemaless example
+    cp -r /opt/solr/solr-4.10.1/example/example-schemaless/solr /opt/solr/solr-4.10.1/hdp/solr
+    mv /opt/solr/solr-4.10.1/hdp/solr/collection1 /opt/solr/solr-4.10.1/hdp/solr/tweets
+    rm -rf /opt/solr/solr-4.10.1/hdp/solr/tweets/core.properties
 
 
-  # build banana
-  sed -i 's/localhost/sandbox.hortonworks.com/g' /opt/solr/banana-banana-1.4/src/config.js
-  sed -i 's/logstash_logs/tweets/g' /opt/solr/banana-banana-1.4/src/config.js
+    # build banana
+    sed -i 's/localhost/sandbox.hortonworks.com/g' /opt/solr/banana-banana-1.4/src/config.js
+    sed -i 's/logstash_logs/tweets/g' /opt/solr/banana-banana-1.4/src/config.js
 
-  cd /opt/solr/banana-banana-1.4/src/app/dashboards
-  ls | grep -v 'blank.json' | xargs rm
-  mv blank.json default.json
+    cd /opt/solr/banana-banana-1.4/src/app/dashboards
+    ls | grep -v 'blank.json' | xargs rm
+    mv blank.json default.json
 
-  cd /opt/solr/banana-banana-1.4
-  mkdir build
-  yum -y install ant
-  ant
+    cd /opt/solr/banana-banana-1.4
+    mkdir build
+    yum -y install ant
+    ant
 
-  # copy banana war to solr
-  cp /opt/solr/banana-banana-1.4/build/banana-0.war /opt/solr/solr-4.10.1/hdp/webapps/banana.war
-  cp /opt/solr/banana-banana-1.4/jetty-contexts/banana-context.xml /opt/solr/solr-4.10.1/hdp/contexts/
-  ENDCOMMANDS
+    # copy banana war to solr
+    cp /opt/solr/banana-banana-1.4/build/banana-0.war /opt/solr/solr-4.10.1/hdp/webapps/banana.war
+    cp /opt/solr/banana-banana-1.4/jetty-contexts/banana-context.xml /opt/solr/solr-4.10.1/hdp/contexts/
+    ENDCOMMANDS
 
-  ```
+    ```
 
   1.  make `install_solr.sh` executable
 
-  ```bash
-  chmod a+x install_solr.sh
-  ```
+    ```bash
+    chmod a+x install_solr.sh
+    ```
 
   1. run `install_solr.sh`
 
-  ```bash
-  ./install_solr.sh
-  ```
+    ```bash
+    ./install_solr.sh
+    ```
 
   1. (OPTIONAL) If you run into trouble with the `install_solr.sh`, you can execute the following to rollback changes made here
 
-  ```bash
-  rm -rf /opt/solr/
-  userdel -r solr
-  hadoop fs -rm -R -f /user/solr
-  ```
+    ```bash
+    rm -rf /opt/solr/
+    userdel -r solr
+    hadoop fs -rm -R -f /user/solr
+    ```
 
 1. Configure Apache Solr
   1. edit `/opt/solr/solr-4.10.1/hdp/solr/tweets/conf/solrconfig.xml`
   1. replace existing <directoryFactory> definition with the following (see [reference](https://cwiki.apache.org/confluence/display/solr/Running+Solr+on+HDFS)):
 
     ```xml
-        <directoryFactory name="DirectoryFactory" class="solr.HdfsDirectoryFactory">
-            <str name="solr.hdfs.home">hdfs://sandbox.hortonworks.com:8020/user/solr</str>
-            <bool name="solr.hdfs.blockcache.enabled">true</bool>
-            <int name="solr.hdfs.blockcache.slab.count">1</int>
-            <bool name="solr.hdfs.blockcache.direct.memory.allocation">true</bool>
-            <int name="solr.hdfs.blockcache.blocksperbank">16384</int>
-            <bool name="solr.hdfs.blockcache.read.enabled">true</bool>
-            <bool name="solr.hdfs.blockcache.write.enabled">true</bool>
-            <bool name="solr.hdfs.nrtcachingdirectory.enable">true</bool>
-            <int name="solr.hdfs.nrtcachingdirectory.maxmergesizemb">16</int>
-            <int name="solr.hdfs.nrtcachingdirectory.maxcachedmb">192</int>
-        </directoryFactory>
+    <directoryFactory name="DirectoryFactory" class="solr.HdfsDirectoryFactory">
+      <str name="solr.hdfs.home">hdfs://sandbox.hortonworks.com:8020/user/solr</str>
+      <bool name="solr.hdfs.blockcache.enabled">true</bool>
+      <int name="solr.hdfs.blockcache.slab.count">1</int>
+      <bool name="solr.hdfs.blockcache.direct.memory.allocation">true</bool>
+      <int name="solr.hdfs.blockcache.blocksperbank">16384</int>
+      <bool name="solr.hdfs.blockcache.read.enabled">true</bool>
+      <bool name="solr.hdfs.blockcache.write.enabled">true</bool>
+      <bool name="solr.hdfs.nrtcachingdirectory.enable">true</bool>
+      <int name="solr.hdfs.nrtcachingdirectory.maxmergesizemb">16</int>
+      <int name="solr.hdfs.nrtcachingdirectory.maxcachedmb">192</int>
+    </directoryFactory>
     ```
 
   1. update lockType
 
     ```xml
-        <lockType>hdfs</lockType>
+    <lockType>hdfs</lockType>
     ```
 
   1. update openSearcher
 
     ```xml
-        <openSearcher>true</openSearcher>
+    <openSearcher>true</openSearcher>
     ```
 
 1. Start Apache Solr
 
-    ```bash
-        cd /opt/solr/solr-4.10.1/hdp
-        java -jar start.jar
-    ```
+  ```bash
+  cd /opt/solr/solr-4.10.1/hdp
+  java -jar start.jar
+  ```
 
   1. Make sure you can hit both [Solr](http://sandbox.hortonworks.com:8983/solr) and [Banana](http://sandbox.hortonworks.com:8983/banana).  Its ok for the Banana default dashboard to throw errors at this point.
   1. Add the `tweets` core to Solr. `instanceDir` is `/opt/solr/solr-4.10.1/hdp/solr/tweets`
@@ -169,10 +169,10 @@ A couple things to consider before getting started
 
 1. Delete jars from Storm lib folder that will cause conflicts during our topology deployment
 
-    ```bash
-        rm -rf /usr/lib/storm/lib/httpclient-4.1.1.jar
-        rm -rf /usr/lib/storm/lib/httpcore-4.1.jar
-    ```
+  ```bash
+  rm -rf /usr/lib/storm/lib/httpclient-4.1.1.jar
+  rm -rf /usr/lib/storm/lib/httpcore-4.1.jar
+  ```
 
 1. Start all Storm services from Ambari.  They are not started by default.
 
@@ -181,38 +181,38 @@ A couple things to consider before getting started
 
 1. Clone the GitHub project to your local machine
 
-    ```bash
-        git clone https://github.com/timveil/twitter-dashboard-hdp.git
-    ```
+  ```bash
+  git clone https://github.com/timveil/twitter-dashboard-hdp.git
+  ```
 
 1. Package the Storm topology
 
-    ```bash
-        # cd into the root of the newly cloned project
-        cd twitter-dashboard-hdp
+  ```bash
+  # cd into the root of the newly cloned project
+  cd twitter-dashboard-hdp
 
-        # execute maven package command
-        mvn package
+  # execute maven package command
+  mvn package
 
-        # cd into the storm/target directory
-        cd storm/target
-    ```
+  # cd into the storm/target directory
+  cd storm/target
+  ```
 
 1. Upload the topology to the Sandbox
 
-    ```bash
-        scp -P 2222 storm-1.0-SNAPSHOT.jar root@sandbox.hortonworks.com:
+  ```bash
+  scp -P 2222 storm-1.0-SNAPSHOT.jar root@sandbox.hortonworks.com:
 
-    ```
+  ```
 
 1. SSH into the Sandbox
 
-    ```bash
-        ssh root@sandbox.hortonworks.com -p 2222
-    ```
+  ```bash
+  ssh root@sandbox.hortonworks.com -p 2222
+  ```
 
 1. Deploy the freshly uploaded topology
 
-    ```bash
-        storm jar storm-1.0-SNAPSHOT.jar dashboard.storm.Harness
-    ```
+  ```bash
+  storm jar storm-1.0-SNAPSHOT.jar dashboard.storm.Harness
+  ```
