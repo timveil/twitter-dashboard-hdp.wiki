@@ -1,4 +1,7 @@
-# Twitter Dashboard for Hortonworks Data Platform
+# Twitter Dashboard for HDP
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce non urna ex. Sed volutpat mi non dignissim vestibulum. Nunc mattis lectus eros, ut sodales ex ornare eget. Aenean ante eros, suscipit in nulla a, feugiat commodo quam. Aenean non sapien quis nisl rutrum cursus id at nibh. Etiam in porta dui, vel scelerisque velit. Nullam hendrerit libero quis pulvinar varius. Cras felis risus, pretium in enim vitae, consequat efficitur risus. Curabitur laoreet risus nisl, nec faucibus urna gravida nec. Curabitur viverra et sapien eu bibendum. Donec ac consequat metus. Maecenas at dolor leo. Nulla vel diam aliquet eros tempus sagittis sed eu lectus.
+
 
 ## Getting Started
 
