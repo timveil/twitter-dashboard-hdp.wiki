@@ -23,106 +23,106 @@ A couple things to consider before getting started
 
 1. Open [Hue](http://sandbox.hortonworks.com:8000/about/) and enable Ambari
 
-    ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/enable-ambari.png)
+  ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/enable-ambari.png)
 
 1. Connect via SSH to the Sandbox
 
-    ```bash
-        ssh root@sandbox.hortonworks.com -p 2222
-    ```
+  ```bash
+  ssh root@sandbox.hortonworks.com -p 2222
+  ```
 
 1. Install the Apache Kafka Technical Preview for HDP 2.1.  Follow Steps 1 - 4 from the [Kafka Tutorial](http://hortonworks.com/hadoop-tutorial/simulating-transporting-realtime-events-stream-apache-kafka/)
   1. Once Kafka has been started create the `tweets` topic
 
   ```bash
-    cd /usr/lib/kafka
-    bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic tweets
+  cd /usr/lib/kafka
+  bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic tweets
   ```
 
 1. Install Apache Solr
   1. To simplify this process, I created a `install_solr.sh` file in root's home directory with the following content:
 
-    ```bash
-        #!/bin/bash
+  ```bash
+  #!/bin/bash
 
-        # create solr user
-        adduser solr
-        echo solr | passwd solr --stdin
+  # create solr user
+  adduser solr
+  echo solr | passwd solr --stdin
 
-        # create solr home directory
-        mkdir /opt/solr
-        chown solr:solr /opt/solr
+  # create solr home directory
+  mkdir /opt/solr
+  chown solr:solr /opt/solr
 
-        # create necessary hdfs directory
-        su hdfs <<ENDCOMMANDS
-        hadoop fs -mkdir -p /user/solr
-        hadoop fs -chown solr /user/solr
-        ENDCOMMANDS
+  # create necessary hdfs directory
+  su hdfs <<ENDCOMMANDS
+  hadoop fs -mkdir -p /user/solr
+  hadoop fs -chown solr /user/solr
+  ENDCOMMANDS
 
-        su solr <<ENDCOMMANDS
-        cd /opt/solr
+  su solr <<ENDCOMMANDS
+  cd /opt/solr
 
-        # download and install solr
-        wget http://apache.mirrors.hoobly.com/lucene/solr/4.10.1/solr-4.10.1.zip
-        unzip -q solr-4.10.1.zip
-        rm -rf solr-*.zip
+  # download and install solr
+  wget http://apache.mirrors.hoobly.com/lucene/solr/4.10.1/solr-4.10.1.zip
+  unzip -q solr-4.10.1.zip
+  rm -rf solr-*.zip
 
-        # download and install banana
-        wget https://github.com/LucidWorks/banana/archive/banana-1.4.tar.gz
-        tar -zxf banana-1.4.tar.gz
-        rm -rf banana-*.gz
+  # download and install banana
+  wget https://github.com/LucidWorks/banana/archive/banana-1.4.tar.gz
+  tar -zxf banana-1.4.tar.gz
+  rm -rf banana-*.gz
 
-        # copy example directory to new directory called hdp
-        cp -r /opt/solr/solr-4.10.1/example /opt/solr/solr-4.10.1/hdp
+  # copy example directory to new directory called hdp
+  cp -r /opt/solr/solr-4.10.1/example /opt/solr/solr-4.10.1/hdp
 
-        # cleanup hdp directory
-        rm -rf /opt/solr/solr-4.10.1/hdp/example* /opt/solr/solr-4.10.1/hdp/multicore /opt/solr/solr-4.10.1/hdp/solr
+  # cleanup hdp directory
+  rm -rf /opt/solr/solr-4.10.1/hdp/example* /opt/solr/solr-4.10.1/hdp/multicore /opt/solr/solr-4.10.1/hdp/solr
 
-        # copy schemaless example
-        cp -r /opt/solr/solr-4.10.1/example/example-schemaless/solr /opt/solr/solr-4.10.1/hdp/solr
-        mv /opt/solr/solr-4.10.1/hdp/solr/collection1 /opt/solr/solr-4.10.1/hdp/solr/tweets
-        rm -rf /opt/solr/solr-4.10.1/hdp/solr/tweets/core.properties
+  # copy schemaless example
+  cp -r /opt/solr/solr-4.10.1/example/example-schemaless/solr /opt/solr/solr-4.10.1/hdp/solr
+  mv /opt/solr/solr-4.10.1/hdp/solr/collection1 /opt/solr/solr-4.10.1/hdp/solr/tweets
+  rm -rf /opt/solr/solr-4.10.1/hdp/solr/tweets/core.properties
 
 
-        # build banana
-        sed -i 's/localhost/sandbox.hortonworks.com/g' /opt/solr/banana-banana-1.4/src/config.js
-        sed -i 's/logstash_logs/tweets/g' /opt/solr/banana-banana-1.4/src/config.js
+  # build banana
+  sed -i 's/localhost/sandbox.hortonworks.com/g' /opt/solr/banana-banana-1.4/src/config.js
+  sed -i 's/logstash_logs/tweets/g' /opt/solr/banana-banana-1.4/src/config.js
 
-        cd /opt/solr/banana-banana-1.4/src/app/dashboards
-        ls | grep -v 'blank.json' | xargs rm
-        mv blank.json default.json
+  cd /opt/solr/banana-banana-1.4/src/app/dashboards
+  ls | grep -v 'blank.json' | xargs rm
+  mv blank.json default.json
 
-        cd /opt/solr/banana-banana-1.4
-        mkdir build
-        yum -y install ant
-        ant
+  cd /opt/solr/banana-banana-1.4
+  mkdir build
+  yum -y install ant
+  ant
 
-        # copy banana war to solr
-        cp /opt/solr/banana-banana-1.4/build/banana-0.war /opt/solr/solr-4.10.1/hdp/webapps/banana.war
-        cp /opt/solr/banana-banana-1.4/jetty-contexts/banana-context.xml /opt/solr/solr-4.10.1/hdp/contexts/
-        ENDCOMMANDS
+  # copy banana war to solr
+  cp /opt/solr/banana-banana-1.4/build/banana-0.war /opt/solr/solr-4.10.1/hdp/webapps/banana.war
+  cp /opt/solr/banana-banana-1.4/jetty-contexts/banana-context.xml /opt/solr/solr-4.10.1/hdp/contexts/
+  ENDCOMMANDS
 
-    ```
+  ```
 
-    1.  make `install_solr.sh` executable
+  1.  make `install_solr.sh` executable
 
-    ```bash
-        chmod a+x install_solr.sh
-    ```
+  ```bash
+  chmod a+x install_solr.sh
+  ```
 
-    1. run `install_solr.sh`
+  1. run `install_solr.sh`
 
-    ```bash
-        ./install_solr.sh
-    ```
+  ```bash
+  ./install_solr.sh
+  ```
 
-    1. (OPTIONAL) If you run into trouble with the `install_solr.sh`, you can execute the following to rollback changes made here
+  1. (OPTIONAL) If you run into trouble with the `install_solr.sh`, you can execute the following to rollback changes made here
 
-    ```bash
-        rm -rf /opt/solr/
-        userdel -r solr
-        hadoop fs -rm -R -f /user/solr
-    ```
+  ```bash
+  rm -rf /opt/solr/
+  userdel -r solr
+  hadoop fs -rm -R -f /user/solr
+  ```
 
 1. Configure Apache Solr
   1. edit `/opt/solr/solr-4.10.1/hdp/solr/tweets/conf/solrconfig.xml`
