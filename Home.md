@@ -32,7 +32,7 @@ A couple things to consider before getting started
   ```
 
 1. Install Apache Solr
-  1. Create a file in `root`'s home directory called `install_storm.sh`, make it executable `chmod a+x install_solr.sh`, add the below content and run.
+  1. Create a file in `root`'s home directory called `install_solr.sh`, make it executable `chmod a+x install_solr.sh`, add the below content and run.
 
     ```bash
     #!/bin/bash
@@ -154,7 +154,7 @@ A couple things to consider before getting started
 
 
 1. Install the Apache Kafka Technical Preview for HDP 2.1.  For additional information check out the Hortonworks [Kafka Tutorial](http://hortonworks.com/hadoop-tutorial/simulating-transporting-realtime-events-stream-apache-kafka/)
-  1. Similar to the approach for installing Storm, create a file in `root`'s home directory called `install_storm.sh`, make it executable `chmod a+x install_solr.sh`, add the below content and run.
+  1. Similar to the approach for installing Storm, create a file in `root`'s home directory called `install_storm.sh`, make it executable `chmod a+x install_storm.sh`, add the below content and run.
 
     ```bash
     #!/bin/bash
