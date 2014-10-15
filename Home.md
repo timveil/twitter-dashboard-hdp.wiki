@@ -85,16 +85,14 @@ A couple things to consider before getting started
 
 
         # build banana
-        cdp /opt/solr/banana-banana-1.4
-        sed -i 's/localhost/sandbox.hortonworks.com/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
-        sed -i 's/collection1/tweets/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
         sed -i 's/localhost/sandbox.hortonworks.com/g' /opt/solr/banana-banana-1.4/src/config.js
+        sed -i 's/logstash_logs/tweets/g' /opt/solr/banana-banana-1.4/src/config.js
 
         cd /opt/solr/banana-banana-1.4/src/app/dashboards
         ls | grep -v 'blank.json' | xargs rm
         mv blank.json default.json
 
-        cdp /opt/solr/banana-banana-1.4
+        cd /opt/solr/banana-banana-1.4
         mkdir build
         yum -y install ant
         ant
@@ -116,6 +114,14 @@ A couple things to consider before getting started
 
     ```bash
         ./install_solr.sh
+    ```
+
+    1. (OPTIONAL) If you run into trouble with the `install_solr.sh`, you can execute the following to rollback changes made here
+
+    ```bash
+        rm -rf /opt/solr/
+        userdel -r solr
+        hadoop fs -rm -R -f /user/solr
     ```
 
 1. Configure Apache Solr
