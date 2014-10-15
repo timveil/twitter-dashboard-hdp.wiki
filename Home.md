@@ -11,12 +11,12 @@ A couple things to consider before getting started
 ### Prepare Your Mac
 
 1. Download and install the [Hortonworks Sandbox] (http://hortonworks.com/products/hortonworks-sandbox/#install)
-1. Give your Sandbox instance 8192 MB of RAM and 4 CPUs
+1. Give your Sandbox instance `8192` MB of RAM and `4` CPUs
 1. Update your `/etc/hosts` file to point `127.0.0.1` to `sandbox.hortonworks.com`
 1. Update Port Forwarding on your Sandbox Network Adapter.  This is done via Virtual Box > Settings.  Add the following ports:
-  * 9092 (storm)
-  * 8005 (storm)
-  * 8983 (solr)
+  * `9092` (storm)
+  * `8005` (storm)
+  * `8983` (solr)
 1. Start the Sandbox from VirtualBox instance
 
 ### Prepare the Hortonworks Sandbox
@@ -202,7 +202,6 @@ A couple things to consider before getting started
 
   ```bash
   scp -P 2222 storm-1.0-SNAPSHOT.jar root@sandbox.hortonworks.com:
-
   ```
 
 1. SSH into the Sandbox
