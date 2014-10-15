@@ -32,7 +32,7 @@ A couple things to consider before getting started
   ```
 
 1. Install Apache Solr
-  1. To simplify this process, I created a `install_solr.sh` file in `root`'s home directory with the following content:
+  1. Create a file in `root`'s home directory called `install_storm.sh`, make it executable `chmod a+x install_solr.sh`, add the below content and run.
 
     ```bash
     #!/bin/bash
@@ -101,19 +101,6 @@ A couple things to consider before getting started
     ENDCOMMANDS
 
     ```
-
-  1.  make `install_solr.sh` executable
-
-    ```bash
-    chmod a+x install_solr.sh
-    ```
-
-  1. run `install_solr.sh`
-
-    ```bash
-    ./install_solr.sh
-    ```
-
   1. _Optional_ - If you run into trouble with the `install_solr.sh`, you can execute the following to rollback changes made here
 
     ```bash
@@ -123,8 +110,8 @@ A couple things to consider before getting started
     ```
 
 1. Configure Apache Solr
-  1. edit `/opt/solr/solr-4.10.1/hdp/solr/tweets/conf/solrconfig.xml`
-  1. replace existing <directoryFactory> definition with the following (see [reference](https://cwiki.apache.org/confluence/display/solr/Running+Solr+on+HDFS)):
+  1. Edit `/opt/solr/solr-4.10.1/hdp/solr/tweets/conf/solrconfig.xml`
+  1. Replace existing <directoryFactory> definition with the following (see [reference](https://cwiki.apache.org/confluence/display/solr/Running+Solr+on+HDFS)):
 
     ```xml
     <directoryFactory name="DirectoryFactory" class="solr.HdfsDirectoryFactory">
@@ -141,13 +128,13 @@ A couple things to consider before getting started
     </directoryFactory>
     ```
 
-  1. update lockType
+  1. Update lockType
 
     ```xml
     <lockType>hdfs</lockType>
     ```
 
-  1. update openSearcher
+  1. Update openSearcher
 
     ```xml
     <openSearcher>true</openSearcher>
@@ -167,10 +154,11 @@ A couple things to consider before getting started
 
 
 1. Install the Apache Kafka Technical Preview for HDP 2.1.  For additional information check out the Hortonworks [Kafka Tutorial](http://hortonworks.com/hadoop-tutorial/simulating-transporting-realtime-events-stream-apache-kafka/)
-  1. Similar to the approach for installing Storm, create a file in `root`'s called `install_storm.sh` and make it executable
-  1. Add the following content to `install_kafka.sh`
+  1. Similar to the approach for installing Storm, create a file in `root`'s home directory called `install_storm.sh`, make it executable `chmod a+x install_solr.sh`, add the below content and run.
 
     ```bash
+    #!/bin/bash
+
     wget http://public-repo-1.hortonworks.com/HDP-LABS/Projects/kafka/0.8.1/centos6/kafka-0.8.1.2.1.4.0-632.el6.noarch.rpm
     rpm -ivh kafka-0.8.1.2.1.4.0-632.el6.noarch.rpm
     rm -rf kafka-0.8.1.2.1.4.0-632.el6.noarch.rpm
