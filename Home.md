@@ -1,7 +1,7 @@
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce non urna ex. Sed volutpat mi non dignissim vestibulum. Nunc mattis lectus eros, ut sodales ex ornare eget. Aenean ante eros, suscipit in nulla a, feugiat commodo quam. Aenean non sapien quis nisl rutrum cursus id at nibh. Etiam in porta dui, vel scelerisque velit. Nullam hendrerit libero quis pulvinar varius. Cras felis risus, pretium in enim vitae, consequat efficitur risus. Curabitur laoreet risus nisl, nec faucibus urna gravida nec. Curabitur viverra et sapien eu bibendum. Donec ac consequat metus. Maecenas at dolor leo. Nulla vel diam aliquet eros tempus sagittis sed eu lectus.
 
 
-## Getting Started
+## Before You Begin
 
 A couple things to consider before getting started
 
@@ -10,7 +10,7 @@ A couple things to consider before getting started
 1. You'll need a [Twitter Developer Account](https://dev.twitter.com/)
 1. This looks long and complicated but it's really pretty simple
 
-## Prepare Your Mac
+## Get the Hortonworks Sandbox
 
 1. Download and install the [Hortonworks Sandbox] (http://hortonworks.com/products/hortonworks-sandbox/#install)
 1. Give your Sandbox instance `8192` MB of RAM and `4` CPUs
