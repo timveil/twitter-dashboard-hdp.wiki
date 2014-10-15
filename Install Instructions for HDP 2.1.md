@@ -67,7 +67,7 @@
     sed -i 's/event_timestamp/createdAt/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
     sed -i 's/localhost/sandbox.hortonworks.com/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
     sed -i 's/collection1/tweets/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
-    sed -i 's/&df=message/&df=screenName/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
+    sed -i 's/message/screenName/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
 
     cd /opt/solr/banana-banana-1.4
     mkdir build
