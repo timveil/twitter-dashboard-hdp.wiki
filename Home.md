@@ -1,1 +1,1 @@
-[Getting Started](GettingStarted.md)
+[[my internal link|GettingStarted]]
