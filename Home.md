@@ -31,19 +31,8 @@ A couple things to consider before getting started
   ssh root@sandbox.hortonworks.com -p 2222
   ```
 
-1. Install the Apache Kafka Technical Preview for HDP 2.1.  Follow Steps 1 - 4 from the [Kafka Tutorial](http://hortonworks.com/hadoop-tutorial/simulating-transporting-realtime-events-stream-apache-kafka/)
-  1. Once Kafka has been started create the `tweets` topic
-
-    ```bash
-    cd /usr/lib/kafka
-    bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic tweets
-
-    # to list topics
-    bin/kafka-topics.sh --list --zookeeper localhost:2181
-    ```
-
 1. Install Apache Solr
-  1. To simplify this process, I created a `install_solr.sh` file in root's home directory with the following content:
+  1. To simplify this process, I created a `install_solr.sh` file in `root`'s home directory with the following content:
 
     ```bash
     #!/bin/bash
@@ -175,6 +164,28 @@ A couple things to consider before getting started
   1. Add the `tweets` core to Solr. `instanceDir` is `/opt/solr/solr-4.10.1/hdp/solr/tweets`
 
     ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/tweets-core.png)
+
+
+1. Install the Apache Kafka Technical Preview for HDP 2.1.  For additional information check out the Hortonworks [Kafka Tutorial](http://hortonworks.com/hadoop-tutorial/simulating-transporting-realtime-events-stream-apache-kafka/)
+  1. Similar to the approach for installing Storm, create a file in `root`'s called `install_storm.sh` and make it executable
+  1. Add the following content to `install_kafka.sh`
+
+    ```bash
+    wget http://public-repo-1.hortonworks.com/HDP-LABS/Projects/kafka/0.8.1/centos6/kafka-0.8.1.2.1.4.0-632.el6.noarch.rpm
+    rpm -ivh kafka-0.8.1.2.1.4.0-632.el6.noarch.rpm
+    rm -rf kafka-0.8.1.2.1.4.0-632.el6.noarch.rpm
+    service kafka start
+    ```
+
+  1. Once Kafka has been started create the `tweets` topic
+
+    ```bash
+    cd /usr/lib/kafka
+    bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic tweets
+
+    # to list topics
+    bin/kafka-topics.sh --list --zookeeper localhost:2181
+    ```
 
 1. Delete jars from Storm lib folder that will cause conflicts during our topology deployment
 
