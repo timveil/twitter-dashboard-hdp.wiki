@@ -116,7 +116,7 @@ A couple things to consider before getting started
     ./install_solr.sh
     ```
 
-  1. (OPTIONAL) If you run into trouble with the `install_solr.sh`, you can execute the following to rollback changes made here
+  1. _Optional_ - If you run into trouble with the `install_solr.sh`, you can execute the following to rollback changes made here
 
     ```bash
     rm -rf /opt/solr/
