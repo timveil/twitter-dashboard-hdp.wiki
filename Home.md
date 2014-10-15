@@ -84,6 +84,7 @@ A couple things to consider before getting started
     # copy schemaless example
     cp -r /opt/solr/solr-4.10.1/example/example-schemaless/solr /opt/solr/solr-4.10.1/hdp/solr
     mv /opt/solr/solr-4.10.1/hdp/solr/collection1 /opt/solr/solr-4.10.1/hdp/solr/tweets
+    cp -r /opt/solr/solr-4.10.1/example/solr/collection1/conf/admin-*.html /opt/solr/solr-4.10.1/hdp/solr/tweets/conf
     rm -rf /opt/solr/solr-4.10.1/hdp/solr/tweets/core.properties
     sed -i 's/..\/..\/..\/..\//..\/..\/..\//g' /opt/solr/solr-4.10.1/hdp/solr/tweets/conf/solrconfig.xml
 
@@ -92,8 +93,13 @@ A couple things to consider before getting started
     sed -i 's/logstash_logs/tweets/g' /opt/solr/banana-banana-1.4/src/config.js
 
     cd /opt/solr/banana-banana-1.4/src/app/dashboards
-    ls | grep -v 'blank.json' | xargs rm
-    mv blank.json default.json
+    ls | grep -v 'default-ts.json' | xargs rm
+    mv default-ts.json default.json
+    sed -i 's/New Time Series Dashboard/Twitter Dashboard/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
+    sed -i 's/event_timestamp/createdAt/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
+    sed -i 's/localhost/sandbox.hortonworks.com/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
+    sed -i 's/collection1/tweets/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
+    sed -i 's/&df=message/&df=screenName/g' /opt/solr/banana-banana-1.4/src/app/dashboards/default.json
 
     cd /opt/solr/banana-banana-1.4
     mkdir build
