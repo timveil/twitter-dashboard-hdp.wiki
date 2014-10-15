@@ -1,6 +1,6 @@
-## Install Instructions for HDP 2.1
+# Install Instructions for HDP 2.1
 
-### Prepare the Hortonworks Sandbox
+## Prepare the Hortonworks Sandbox
 
 1. Open [Hue](http://sandbox.hortonworks.com:8000/about/) and enable Ambari
 
@@ -166,7 +166,7 @@
 1. Start all Storm services from Ambari.  They are not started by default.
 
 
-### Build and Deploy the Storm Topology
+## Build and Deploy the Storm Topology
 
 1. Clone the GitHub project to your local machine
 
