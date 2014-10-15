@@ -37,6 +37,9 @@ A couple things to consider before getting started
     ```bash
     cd /usr/lib/kafka
     bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic tweets
+
+    # to list topics
+    bin/kafka-topics.sh --list --zookeeper localhost:2181
     ```
 
 1. Install Apache Solr
@@ -82,7 +85,7 @@ A couple things to consider before getting started
     cp -r /opt/solr/solr-4.10.1/example/example-schemaless/solr /opt/solr/solr-4.10.1/hdp/solr
     mv /opt/solr/solr-4.10.1/hdp/solr/collection1 /opt/solr/solr-4.10.1/hdp/solr/tweets
     rm -rf /opt/solr/solr-4.10.1/hdp/solr/tweets/core.properties
-
+    sed -i 's/..\/..\/..\/..\//..\/..\/..\//g' /opt/solr/solr-4.10.1/hdp/solr/tweets/conf/solrconfig.xml
 
     # build banana
     sed -i 's/localhost/sandbox.hortonworks.com/g' /opt/solr/banana-banana-1.4/src/config.js
