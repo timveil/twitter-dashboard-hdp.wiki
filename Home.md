@@ -22,5 +22,5 @@ A couple things to consider before getting started
 1. Start the Sandbox from VirtualBox instance
 
 ## Choose Your Flavor
-1. [[Install Instructions for HDP 2.1|HDP2.1]]
-1. [[Install Instructions for HDP 2.2|HDP2.2]]
+1. [[Install Instructions for HDP 2.1|Install Instructions for HDP 2.1]]
+1. [[Install Instructions for HDP 2.2|Install Instructions for HDP 2.2]]
