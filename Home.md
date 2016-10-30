@@ -1,6 +1,14 @@
 
 ![](https://github.com/timveil/twitter-dashboard-hdp/wiki/images/dashboard.png)
 
+## About
+
+This project monitors the [Twitter Sample Stream](https://dev.twitter.com/docs/api/1.1/get/statuses/sample) using a number of technologies bundled with the Hortonworks Data Platform (HDP).
+This publicly available stream of data represents roughly **%1** of all real-time Twitter activity.
+The [Twitter Firehose](https://dev.twitter.com/docs/api/1.1/get/statuses/firehose), which includes all activity, is not publicly available.
+As a result, this application applies a **multiplier** to incoming events to simulate a significantly faster stream of data.
+
+
 ## Before You Begin
 
 A couple things to consider before getting started
@@ -8,7 +16,8 @@ A couple things to consider before getting started
 1. I'm using a Mac
 1. Among other wonderful tools, I have Java, Maven, Git, VirtualBox and IntelliJ installed on my Mac
 1. You'll need a [Twitter Developer Account](https://dev.twitter.com/)
-1. This looks long and complicated but it's really pretty simple
+
+##
 
 ## Get the Hortonworks Sandbox
 
